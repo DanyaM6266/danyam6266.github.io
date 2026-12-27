@@ -102,7 +102,9 @@
 </div>
 
 <script>
-
+window.onerror = function(msg, url, line) {
+  document.body.innerHTML = '<div style="color:#fff;background:#991b1b;padding:20px;font-size:16px">Ошибка на строке ' + line + ': ' + msg + '</div>';
+};
 function loadLib(src, ok, fail) {
   const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
 }
